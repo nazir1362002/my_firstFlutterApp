@@ -51,7 +51,7 @@ class _MyHomePageState extends State<MyHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(backgroundColor: Colors.blue, title: Text("Hellow World")),
-      body: Column(children: <Widget>[InputField(callback: changetext),Text(text)]),
+      body: Column(children: <Widget>[InputField(callback: changetext),InputField(callback: changetext),InputField(callback: changetext),Text(text)]),
     );
   }
 }
