@@ -4,6 +4,23 @@ void main() {
   runApp(const MyApp());
 }
 
+class Post {
+  String body;
+  String author;
+  int likes = 0;
+  bool userLiked = false;
+  Post(this.body, this.author);
+
+  void likedPost() {
+    userLiked = !userLiked;
+    if (userLiked) {
+      likes += 1;
+    } else {
+      likes -= 1;
+    }
+  }
+}
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -13,7 +30,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter First App',
       theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         primarySwatch: Colors.deepOrange,
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
@@ -40,10 +57,11 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  String text = "";
-  void changetext(String text) {
+  List<Post> posts = [];
+
+  void newPost(String text) {
     setState(() {
-      this.text = text;
+      posts.add(Post(text, 'Nazir'));
     });
   }
 
@@ -51,7 +69,12 @@ class _MyHomePageState extends State<MyHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(backgroundColor: Colors.blue, title: Text("Hellow World")),
-      body: Column(children: <Widget>[InputField(callback: changetext),InputField(callback: changetext),InputField(callback: changetext),Text(text)]),
+      body: Column(
+        children: <Widget>[
+          Expanded(child: Postlist(posts)),
+          InputField(callback: newPost),
+        ],
+      ),
     );
   }
 }
@@ -125,6 +148,7 @@ class _InputFieldState extends State<InputField> {
 
   void click() {
     widget.callback(controller.text);
+    FocusScope.of(context).unfocus();
     controller.clear();
   }
 
@@ -134,7 +158,7 @@ class _InputFieldState extends State<InputField> {
       decoration: InputDecoration(
         prefixIcon: Icon(Icons.message),
         suffixIcon: IconButton(
-          onPressed:click,
+          onPressed: click,
           icon: Icon(Icons.send),
           splashColor: Colors.amber,
           tooltip: "Post Message",
@@ -143,6 +167,63 @@ class _InputFieldState extends State<InputField> {
         iconColor: Colors.blue,
       ),
       controller: controller,
+    );
+  }
+}
+
+class Postlist extends StatefulWidget {
+  //const Postlist({super.key});
+  final List<Post> listItem;
+  const Postlist(this.listItem, {super.key});
+
+  @override
+  State<Postlist> createState() => _PostlistState();
+}
+
+class _PostlistState extends State<Postlist> {
+  void like(Function callback) {
+    setState(() {
+      callback();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      itemCount: widget.listItem.length,
+      itemBuilder: (context, index) {
+        var post = widget.listItem[index];
+        return Card(
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                child: ListTile(
+                  title: Text(post.body),
+                  subtitle: Text(post.author),
+                ),
+              ),
+              Row(
+                children: <Widget>[
+                  Container(
+                    padding: EdgeInsets.fromLTRB(0, 0, 10, 0),
+                    child: Text(
+                      post.likes.toString(),
+                      style: TextStyle(fontSize: 20),
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => like(post.likedPost),
+                    icon: Icon(Icons.thumb_up_alt_sharp),
+                    color: post.userLiked
+                        ? Colors.lightGreenAccent
+                        : Colors.black,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
