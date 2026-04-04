@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/login_page.dart';
+import 'myhomepage.dart';
 
 void main() {
   runApp(const MyApp());
@@ -34,7 +36,7 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.deepOrange,
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: MyHomePage(),
+      home: LoginPage(),
     );
   }
 }
@@ -49,35 +51,6 @@ class MyApp extends StatelessWidget {
     );
   }
 }*/
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key});
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  List<Post> posts = [];
-
-  void newPost(String text) {
-    setState(() {
-      posts.add(Post(text, 'Nazir'));
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(backgroundColor: Colors.blue, title: Text("Hellow World")),
-      body: Column(
-        children: <Widget>[
-          Expanded(child: Postlist(posts)),
-          InputField(callback: newPost),
-        ],
-      ),
-    );
-  }
-}
 
 class TextWidget extends StatelessWidget {
   const TextWidget({super.key});
